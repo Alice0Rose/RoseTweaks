@@ -1,0 +1,81 @@
+decision_urban_expansion_frame = {
+	important = yes
+	owned_planets_only = yes
+	icon = decision_urban_expansion_frame
+	custom_tooltip = decision_urban_expansion_frame_custom_tt
+
+	potential = {
+		owner? = {
+			is_megacity_architects_empire = yes
+		}
+		NOT = { has_modifier = urban_expansion_frame }
+		
+		# Blocks on artificial or weird worlds
+		is_artificial = no
+		NOT = { is_planet_class = pc_nanotech }
+		
+		# Blocks on existing arcology planets
+		NOR = {
+			is_planet_class = pc_city
+			has_modifier = rose_natural_arcologies
+		}
+	}
+
+	enactment_time = 480
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 500
+			influence = 100
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_urban_expansion_frame_tt
+		hidden_effect = {
+			set_carrier_flag = uncapped_generator_districts
+			set_carrier_flag = uncapped_mining_districts
+			set_carrier_flag = uncapped_farming_districts
+			add_modifier = {
+				modifier = urban_expansion_frame
+				days = -1
+			}
+		}
+	}
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			owner = { is_megacity_architects_empire = no }
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			NOR = {
+				is_capital = yes
+				has_designation = col_city
+			}
+		}
+		modifier = {
+			factor = 0
+			years_passed < 10
+		}
+		modifier = {
+			factor = 0
+			num_free_districts = {
+				type = district_city
+				value > 0
+			}
+		}
+		modifier = {
+			factor = 0
+			num_unspecialized_districts = {
+				type = district_city
+				value > 0
+			}
+		}
+	}
+}

@@ -93,25 +93,6 @@ orbital_ring = {
 				NOR = {
 					exists = orbital_defence # Prevents duplicate orbital rings
 					has_planet_flag = megastructure
-					
-					# Allows building orbital ring even if allowed megastructures are present
-					AND = {
-						has_planet_flag = has_megastructure
-						NOT = {
-							owner = {
-								# Returns true if there are no unallowed megastructures on the planet
-								count_owned_megastructure = {
-									count = 0
-									limit = {
-										built_on_planet = yes
-										planet = { is_same_value = prevprevprev } # Is on placement planet
-										NOT = { is_megastructure_type = grand_archive_0 } # Is not Grand Archive
-										NOT = { is_megastructure_type = habitat_central_complex } # Is not Paypack Habitat
-									}
-								}
-							}
-						}
-					}
 					has_planet_flag = ruined_orbital_ring_planet
 					solar_system = {
 						has_star_flag = ring_world_built

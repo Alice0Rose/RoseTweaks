@@ -1,0 +1,42 @@
+namespace = rose_megacity_fix
+
+# Yearly check to remove Urban Expansion Frame modifier on invalid planets that slipped through the cracks
+country_event = {
+	id = rose_megacity_fix.0
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_owned_colony = { 
+			limit = {
+				OR = {
+					is_planet_class = pc_city
+					has_modifier = rose_natural_arcologies
+					is_artificial = yes
+					is_planet_class = pc_nanotech
+				}
+			} 
+			remove_modifier = urban_expansion_frame
+		}
+	}
+}
+
+# Removes the Urban Expansion Frame modifier when the planet class changes to an invalid planet class
+planet_event = {
+	id = rose_megacity_fix.1
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			is_planet_class = pc_city
+			has_modifier = rose_natural_arcologies
+			is_artificial = yes
+			is_planet_class = pc_nanotech
+		}
+	}
+
+	immediate = {
+		remove_modifier = urban_expansion_frame
+	}
+}

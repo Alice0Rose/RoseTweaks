@@ -1,0 +1,137 @@
+slot_minerals = {
+	included_zone_sets = {
+		minerals
+	}
+ 	potential = {
+		NOT = { has_modifier = urban_expansion_frame }
+ 	}
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_mineral_purification_1
+			owner = {
+				has_tech_or_functional_civic = {
+					TECH = tech_mineral_purification_1
+				}
+			}
+		}
+	}
+}
+
+slot_minerals_urban = {
+ 	included_zone_sets = {
+ 		minerals
+ 		urban
+ 	}
+ 	potential = {
+		has_modifier = urban_expansion_frame
+ 	}
+ 	unlock = { # planet scope
+ 		custom_tooltip = {
+ 			fail_text = zone_unavailable_tech_mineral_purification_1
+ 			owner = {
+ 				has_tech_or_functional_civic = {
+ 					TECH = tech_mineral_purification_1
+ 				}
+ 			}
+ 		}
+ 	}
+ }
+
+slot_energy = {
+	included_zone_sets = {
+		energy
+	}
+	potential = {
+		NOT = { has_modifier = urban_expansion_frame }
+	}
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_power_hub_1
+			owner = {
+				has_tech_or_functional_civic = {
+					TECH = tech_power_hub_1
+				}
+			}
+		}
+	}
+}
+
+slot_energy_urban = {
+	included_zone_sets = {
+		energy
+		urban
+	}
+	potential = {
+		has_modifier = urban_expansion_frame
+	}
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_power_hub_1
+			owner = {
+				has_tech_or_functional_civic = {
+					TECH = tech_power_hub_1
+				}
+			}
+		}
+	}
+}
+
+slot_food = {
+	included_zone_sets = {
+		food
+	}
+	potential = {
+		NOT = { has_modifier = urban_expansion_frame }
+	}
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_food_processing_1
+			OR = {
+				AND = {
+					owner = { is_anglers_empire = yes }
+					is_wet = yes
+				}
+				AND = {
+					owner = {
+						has_valid_civic = civic_agrarian_idyll
+					}
+				}
+				AND = {
+					owner = {
+						has_tech_or_functional_civic = {
+							TECH = tech_food_processing_1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+slot_food_urban = {
+	included_zone_sets = {
+		food
+		urban
+	}
+	potential = {
+		has_modifier = urban_expansion_frame
+	}
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_food_processing_1
+			OR = {
+				AND = {
+					owner = { is_anglers_empire = yes }
+					is_wet = yes
+				}
+				AND = {
+					owner = {
+						has_tech_or_functional_civic = {
+							TECH = tech_food_processing_1
+						}
+					}
+				}
+			}
+		}
+	}
+}

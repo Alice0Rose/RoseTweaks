@@ -1,0 +1,25 @@
+on_galactic_hall_deleted = {
+	delete_ideology_emitter = yes
+	planet? = {
+		remove_planet_flag = has_galactic_hall_megastructure
+		
+		# Only removes has_megastructure flag if there are no other megastructures on the planet (such as orbital rings)
+		if = {
+			limit = {
+				OR = {
+					solar_system = {
+						count_owned_megastructure = {
+							count = 0
+							limit = {
+								built_on_planet = yes
+								planet = { is_same_value = prevprev }
+							}
+						}
+					}
+					#exists = orbital_defence
+				}
+			}
+			remove_planet_flag = has_megastructure
+		}
+	}
+}

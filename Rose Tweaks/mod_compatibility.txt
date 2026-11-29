@@ -35,6 +35,9 @@ Aside from files with "__OVERRIDE__" in their name, the following files are full
 	- relies on stats of vanilla psionic soverign civic
 		- common\governments\civics\01_special_civics.txt
 
+- common\inline_scripts
+	- FULL OVERRIDE of all overlapping files
+
 - common\scripted_triggers\~rose_natural_arcologies_triggers.txt
 	- relies on some restrictions of ecumonopolis decision along with changes/additions to planet classes
 		- common\planet_classes\00_planet_classes.txt

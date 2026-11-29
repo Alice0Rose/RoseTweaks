@@ -97,3 +97,9 @@
  ### toxoids.yml ###
  ###################
  exotic_metabolism_tooltip: "$MOD_LOGISTIC_GROWTH_MULT$: §G+25%§!\n$t$- $MOD_POP_ENVIRONMENT_TOLERANCE$: §G+25%§!\n$t$- £exotic_gases£ §YExotic Gases§! Upkeep: §R+0.125§!"
+ 
+ #######################
+ ### forceofwill.yml ###
+ #######################
+ concept_urban_expansion_frame_desc: "$EFFECTS_HEADER$\n- Prepares a colony for enacting the §Y$decision_arcology_project$§! ['concept_decision'], which no longer requires all district slots to be filled with §H$district_city_plural$§!\n- Removes the $MOD_PLANET_MAX_DISTRICTS_ADD$ limit for §HRural Districts§!\n- Allows §HUrban Specializations§! for §HRural Districts§!\n\n$MODIFIERS_HEADER$\n- $MOD_PLANET_BUILDING_CAPACITY_ADD$: §H+1§!\n\n§L$decision_urban_expansion_frame_desc$§!"
+ decision_urban_expansion_frame_custom_tt: "$TABBED_NEW_LINE$$BULLET_POINT$$MOD_PLANET_BUILDING_CAPACITY_ADD$: §G+$@urban_frame_build_queue_capacity_add|0$\n\n"

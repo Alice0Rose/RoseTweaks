@@ -1,0 +1,6 @@
+urban_expansion_frame = {
+	planet_building_capacity_add = @urban_frame_build_queue_capacity_add
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_urban_expansion_framework.dds"
+	icon_frame = 1
+}
