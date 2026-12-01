@@ -1,0 +1,51 @@
+tech_storm_manipulation = {
+	cost = {
+		factor = @tier2cost2
+		inline_script = {
+			script = technologies/cosmic_storms_technologies_cost_modifiers
+		}
+	}
+	area = physics
+	category = { field_manipulation }
+	tier = 2
+	is_rare = no
+	weight = @tier2weight2
+
+	prerequisites = { "tech_industrial_storm_protection" }
+
+	potential = {
+		has_cosmic_storms_dlc = yes
+	}
+
+	weight_modifier = {
+		inline_script = {
+			script = technologies/cosmic_storms_technologies_weight_modifiers
+		}
+
+		modifier = {
+			factor = 0
+			has_origin = origin_storm_chasers # Unlocked in the origin situation
+		}
+
+		modifier = {
+			factor = 0
+			is_nomadic = no
+			num_cosmic_storms_encountered < 1
+			mid_game_years_passed <= 1
+		}
+	}
+
+	gateway = tech_advanced_storm_manipulation
+
+	ai_weight = {
+		weight = 10
+		modifier = {
+			add = 1
+			has_technology = tech_industrial_storm_protection
+		}
+		modifier = {
+			add = 1
+			num_cosmic_storms_encountered >= 3
+		}
+	}
+}
