@@ -1,0 +1,224 @@
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+			
+			# Researchers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 1
+				}
+				has_edict = jad_no_researcher_automation
+			}
+			
+			# Bureaucrats
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 2
+				}
+				has_edict = jad_no_bureaucrat_automation
+			}
+			
+			# Metallurgists
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 3
+				}
+				has_edict = jad_no_metallurgist_automation
+			}
+			
+			# Artisans
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 4
+				}
+				has_edict = jad_no_artisan_automation
+			}
+			
+			# Pop Growth/Assembly
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 5
+				}
+				has_edict = jad_no_pop_growth_automation
+			}
+			
+			# Soldiers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 6
+				}
+				has_edict = jad_no_soldier_automation
+			}
+			
+			# Traders & Entertainers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 7
+				}
+				has_edict = jad_no_trader_automation
+			}
+			
+			# Technicians
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 11
+				}
+				has_edict = jad_no_technician_automation
+			}
+			
+			# Miners
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 12
+				}
+				has_edict = jad_no_miner_automation
+			}
+			
+			# Farmers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 13
+				}
+				has_edict = jad_no_farmer_automation
+			}
+		}
+	}
+	job_$JOB$_automated_workforce_mult = @fe_automation_$TIER$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+			
+			# Specialists
+			NAND = {
+				# Specialist job
+				check_variable_arithmetic = {
+					which = @fe_automation_$TIER$
+					value <= 0.5
+				}
+				has_edict = jad_no_specialist_automation
+			}
+			
+			# Workers
+			NAND = {
+				# Worker job
+				check_variable_arithmetic = {
+					which = @fe_automation_$TIER$
+					value > 0.5
+				}
+				has_edict = jad_no_worker_automation
+			}
+			
+			# Researchers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 1
+				}
+				has_edict = jad_no_researcher_automation
+			}
+			
+			# Bureaucrats
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 2
+				}
+				has_edict = jad_no_bureaocrat_automation
+			}
+			
+			# Metallurgists
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 3
+				}
+				has_edict = jad_no_metallurgist_automation
+			}
+			
+			# Artisans
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 4
+				}
+				has_edict = jad_no_artisan_automation
+			}
+			
+			# Pop Growth/Assembly
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 5
+				}
+				has_edict = jad_no_pop_growth_automation
+			}
+			
+			# Soldiers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 6
+				}
+				has_edict = jad_no_soldier_automation
+			}
+			
+			# Traders & Entertainers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 7
+				}
+				has_edict = jad_no_trader_automation
+			}
+			
+			# Technicians
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 11
+				}
+				has_edict = jad_no_technician_automation
+			}
+			
+			# Miners
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 12
+				}
+				has_edict = jad_no_miner_automation
+			}
+			
+			# Farmers
+			NAND = {
+				check_variable_arithmetic = {
+					which = @jad_parameter_test_$JOB$
+					value = 13
+				}
+				has_edict = jad_no_farmer_automation
+			}
+		}
+	}
+	job_$GESTALT_JOB$_automated_workforce_mult = @fe_automation_$TIER$
+}

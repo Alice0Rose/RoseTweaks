@@ -1,0 +1,38 @@
+@jad_parameter_test_physicist             = 1
+@jad_parameter_test_calculator_physicist  = 1
+@jad_parameter_test_biologist             = 1
+@jad_parameter_test_calculator_biologist  = 1
+@jad_parameter_test_engineer              = 1
+@jad_parameter_test_calculator_engineer   = 1
+@jad_parameter_test_bureaucrat            = 2
+@jad_parameter_test_coordinator           = 2
+@jad_parameter_test_foundry               = 3
+@jad_parameter_test_fabricator            = 3
+@jad_parameter_test_artisan               = 4
+@jad_parameter_test_artisan_drone         = 4
+@jad_parameter_test_roboticist            = 5
+@jad_parameter_test_replicator            = 5
+@jad_parameter_test_healthcare            = 5
+@jad_parameter_test_spawning_drone        = 5
+@jad_parameter_test_soldier               = 6
+@jad_parameter_test_warrior_drone         = 6
+@jad_parameter_test_trader                = 7
+@jad_parameter_test_logistics_drone       = 7
+@jad_parameter_test_entertainer           = 7
+@jad_parameter_test_enforcer              = 7
+@jad_parameter_test_patrol_drone          = 7
+
+@jad_parameter_test_technician            = 11
+@jad_parameter_test_technician_drone      = 11
+@jad_parameter_test_miner                 = 12
+@jad_parameter_test_mining_drone          = 12
+@jad_parameter_test_farmer                = 13
+@jad_parameter_test_agri_drone            = 13
+
+
+
+
+
+
+
+

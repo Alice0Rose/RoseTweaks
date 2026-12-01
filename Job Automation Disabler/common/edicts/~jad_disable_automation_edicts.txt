@@ -1,0 +1,216 @@
+jad_no_pop_growth_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_pop_growth_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		OR = {
+			has_technology = tech_fe_assembly_1
+			has_technology = tech_fe_clinic_1
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_researcher_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_researcher_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_lab_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_bureaucrat_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_bureaucrat_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_administration_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_metallurgist_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_metallurgist_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_forge_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_artisan_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_artisan_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_affluence_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_soldier_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_soldier_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_fortress_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_trader_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_trader_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		OR = {
+			has_technology = tech_fe_market_1
+			has_technology = tech_fe_security_1
+			has_technology = tech_fe_entertainment_1
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_technician_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_technician_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_singularity_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_miner_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_miner_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_mine_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+jad_no_farmer_automation = {
+	length = -1
+	icon = "GFX_mod_bonus_automated_workforce_mult"
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = "edict_jad_no_farmer_automation_tooltip"
+	}
+
+	potential = {
+		is_ai = no
+		has_technology = tech_fe_nourishment_1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
