@@ -1,0 +1,54 @@
+namespace = crisis
+
+# Synth Terror
+country_event = {
+	id = crisis.2081
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = synth_terror
+		has_country_flag = synth_terror_country
+		NOT = { has_country_flag = synth_detector }
+	}
+
+	immediate = {
+		random_list = {
+			40 = { # Synth Bombing (Can happen multiple times)
+				random_owned_planet = {
+					limit = {
+						controller = { is_same_value = root }
+					}
+					carrier_event = { id = crisis.2091 }
+				}
+			}
+			10 = { # Spaceport Scuttle Simulator (Light Version)
+				random_owned_planet = {
+					limit = {
+						controller = { is_same_value = root }
+					}
+					carrier_event = { id = crisis.2092 }
+				}
+			}
+			10 = { # Fear and Suspicion
+				random_owned_planet = {
+					limit = {
+						controller = { is_same_value = root }
+					}
+					carrier_event = { id = crisis.2093 }
+				}
+			}
+			# STOP KILLING MY LEADERS >:C
+			#10 = { # Ruler Assassination Attempt
+			#	country_event = { id = crisis.2094 }
+			#}
+			#10 = { # Scientist Exposed as Synth
+			#	country_event = { id = crisis.2097 }
+			#}
+			#10 = { # Admiral Exposed as Synth
+			#	country_event = { id = crisis.2098 }
+			#}
+		}
+	}
+}
