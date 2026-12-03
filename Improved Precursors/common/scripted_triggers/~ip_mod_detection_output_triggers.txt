@@ -1,0 +1,3 @@
+is_mod_improved_precursors_active = {
+	always = yes
+}

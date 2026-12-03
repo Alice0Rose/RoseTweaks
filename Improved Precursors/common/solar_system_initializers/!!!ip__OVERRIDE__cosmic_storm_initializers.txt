@@ -1,4 +1,3 @@
-
 # System containing the triplet digsites for the weather manipulators event chain.
 weathermanipulators_home_system = {
 	class = "rl_standard_stars"
