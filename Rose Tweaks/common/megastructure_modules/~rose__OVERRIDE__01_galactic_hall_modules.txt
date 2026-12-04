@@ -1,0 +1,51 @@
+galactic_hall_module_defense = {
+	icon = GFX_galactic_hall_module_defense
+	construction_days = 180
+	is_unique = yes
+	potential = {
+		has_force_of_will_dlc = yes
+		owner? = {
+			ideology? = {
+				is_pacifist = no
+			}
+		}
+	}
+	possible = {
+		owner = {
+			has_technology = tech_galactic_halls
+		}
+	}
+	resources = {
+		cost = {
+			alloys = 50
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			industrial_jobs_are_catalytic_trigger = no
+		}
+		planet_metallurgists_alloys_produces_add = 0.5
+		planet_soldiers_unity_produces_add = 1.0
+		planet_metallurgists_minerals_upkeep_add = 1.0
+	}
+	triggered_country_modifier = {
+		potential = {
+			industrial_jobs_are_catalytic_trigger = yes
+		}
+		planet_metallurgists_alloys_produces_add = 0.5
+		planet_soldiers_unity_produces_add = 1.0
+		planet_metallurgists_food_upkeep_add = 1.0
+	}
+
+	ai_weight = {
+		base = 10
+		modifier = {
+			factor = 10
+			is_megastructure_type = galactic_halls_0_militarist
+		}
+	}
+}
