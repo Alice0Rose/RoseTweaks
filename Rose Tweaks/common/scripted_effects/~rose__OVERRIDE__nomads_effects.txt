@@ -2,6 +2,27 @@ arkship_settle_planet_effect = {
 	hidden_effect = {
 		$SETTLING_COUNTRY$ = {
 			set_country_as_nomad_effect = { IS_NOMAD = no }
+			# A Wayline Pact needs a nomadic side, so pacts with settled partners end on settling.
+			every_relation = {
+				limit = {
+					is_nomadic = no
+					has_waystation_pact = $SETTLING_COUNTRY$
+				}
+				clear_relations = {
+					target = $SETTLING_COUNTRY$
+					relations = {
+						waystation_pact
+					}
+				}
+				$SETTLING_COUNTRY$ = {
+					clear_relations = {
+						target = prev
+						relations = {
+							waystation_pact
+						}
+					}
+				}
+			}
 			set_resource_converter = none
 			set_country_flag = settled_as_nomadic_empire
 			set_faction_properties = {

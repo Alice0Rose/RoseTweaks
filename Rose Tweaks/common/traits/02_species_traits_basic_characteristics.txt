@@ -727,6 +727,7 @@ trait_necrophage = {
 	icon = "gfx/interface/icons/traits/trait_necrophage.dds"
 
 	modifier = {
+		leader_species_weight_mult = 0.10
 		leader_lifespan_add = 80
 		logistic_growth_mult = -0.5
 		bonus_pop_growth_mult = -0.5

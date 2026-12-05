@@ -281,6 +281,7 @@ trait_robot_enhanced_memory = {
 		}
 	}
 	modifier = {
+		leader_species_weight_mult = 0.15
 		negative_leader_traits_species = -1
 		leaders_upkeep_mult = -0.25
 	}
@@ -379,6 +380,7 @@ trait_robot_learning_algorithms = {
 		}
 	}
 	modifier = {
+		leader_species_weight_mult = 0.10
 		species_leader_exp_gain = 0.10
 	}
 	slave_cost = {
@@ -403,6 +405,7 @@ trait_robot_repurposed_hardware = {
 		}
 	}
 	modifier = {
+		leader_species_weight_mult = -0.10
 		species_leader_exp_gain = -0.10
 	}
 	ai_weight = {
@@ -619,7 +622,9 @@ trait_robot_deviants = {
 			owner_is_individual_machine = yes
 		}
 	}
-	modifier = { pop_government_ethic_attraction = -0.15 }
+	modifier = {
+		pop_government_ethic_attraction = -0.15
+	}
 
 	allowed_archetypes = { MACHINE ROBOT }
 	tags = { machine synthetic negative ethic_attraction individual }
@@ -1173,6 +1178,7 @@ trait_robot_digital_1 = {
 	category = robotic
 	initial = no
 	randomized = no
+	improves_leaders = yes
 	allowed_archetypes = { ROBOT MACHINE }
 	tags = { machine positive habitability housing special }
 	opposites = { "trait_robot_latent_psionic" "trait_robot_psionic" }
@@ -1186,6 +1192,7 @@ trait_robot_digital_1 = {
 	}
 
 	modifier = {
+		leader_species_weight_mult = 0.25
 		habitability_floor_add = 0.25
 	}
 	triggered_species_modifier = {
@@ -1230,6 +1237,7 @@ trait_robot_digital_2 = {
 	category = robotic
 	initial = no
 	randomized = no
+	improves_leaders = yes
 	allowed_archetypes = { ROBOT MACHINE }
 	tags = { machine positive pop_output habitability housing special }
 	opposites = { "trait_robot_latent_psionic" "trait_robot_psionic" }
@@ -1243,6 +1251,7 @@ trait_robot_digital_2 = {
 	}
 
 	modifier = {
+		leader_species_weight_mult = 0.25
 		habitability_floor_add = 0.25
 	}
 
@@ -1286,7 +1295,7 @@ trait_robot_digital_2 = {
 		}
 	}
 
-	custom_tooltip = trait_robot_digital_2_tt
+	custom_tooltip_with_modifiers = trait_robot_digital_2_tt
 
 	slave_cost = {
 		trade = 750
@@ -1411,6 +1420,7 @@ trait_robot_inquisitative_axioms = {
 	randomized = no
 
 	modifier = {
+		leader_species_weight_mult = 0.15
 		researcher_jobs_bonus_workforce_mult = 0.2
 		leaders_upkeep_mult = -0.1
 		negative_traits_leader = -1
@@ -1863,10 +1873,14 @@ trait_robot_immortality = {
 	randomized = no
 	immortal_leaders = yes
 
+	modifier = {
+		leader_species_weight_mult = 0.10
+	}
+
 	slave_cost = {
 		trade = 1000
 	}
-	custom_tooltip = trait_robot_immortality_tt
+	custom_tooltip_with_modifiers = trait_robot_immortality_tt
 }
 
 trait_robot_synthetic_dawn = {
