@@ -1,0 +1,155 @@
+namespace = ancrel
+
+# Last Zroni system spawn (HIDDEN)
+country_event = {
+	id = ancrel.14
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = Zrocursor_system_discovered
+		set_country_flag = last_zroni_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_zroni_1 }
+		}
+		
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "Zrocursor_system"
+				}
+				hidden_effect = {
+					if = {
+						limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+						add_hyperlane = {
+							from = this
+							to = last_created_system
+						}
+					}
+					#else = {
+					#	add_extra_hyperlane_to_spawned_system_effect = yes
+					#}
+				}
+			}
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = ancrel.14 days = 30 }
+		}
+	}
+
+	after = {
+		owner? = {
+			if = {
+				limit = { has_origin = origin_lost_makers }
+				from.planet = {
+					save_event_target_as = precursor_planet_3
+				}
+				country_event = {
+					id = forceofwill.3300
+					days = 30
+				}
+			}
+		}
+	}
+}
+
+#The Last Baol system (hidden)
+country_event = {
+	id = ancrel.2014
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = last_baol_system_discovered
+		set_country_flag = last_baol_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_baol_1 }
+		}
+
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "last_baol_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = ancrel.2015 days = 10 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = ancrel.2014 days = 30 }
+		}
+	}
+}

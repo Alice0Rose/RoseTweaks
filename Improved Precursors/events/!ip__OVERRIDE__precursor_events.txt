@@ -1,0 +1,346 @@
+namespace = precursor
+
+# Vultaum Home System Discovered (HIDDEN)
+country_event = {
+	id = precursor.98
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = vultaum_system_discovered
+		set_country_flag = vultaum_system
+
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_1 }
+		}
+
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "vultaumar_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = precursor.100 days = 2 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = precursor.98 days = 30 }
+		}
+	}
+}
+
+# Yuht Home System Discovered (HIDDEN)
+country_event = {
+	id = precursor.598
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = yuht_system_discovered
+		set_country_flag = yuht_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_2 }
+		}
+		
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "yuhtaan_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = precursor.600 days = 2 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = precursor.598 days = 30 }
+		}
+	}
+}
+
+# First League Home System Discovered (HIDDEN)
+country_event = {
+	id = precursor.1098
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = first_league_discovered
+		set_country_flag = first_league_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_3 }
+		}
+		
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "fen_habbanis_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = precursor.1100 days = 2 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = precursor.1098 days = 30 }
+		}
+	}
+}
+
+# Irassian Home System Discovered (HIDDEN)
+country_event = {
+	id = precursor.1598
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = irassia_discovered
+		set_country_flag = irassian_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_4 }
+		}
+		
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "irass_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = precursor.1600 days = 2 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = precursor.1598 days = 30 }
+		}
+	}
+}
+
+# Cybrex Home System Discovered (HIDDEN)
+country_event = {
+	id = precursor.2098
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = cybrex_system_discovered
+		set_country_flag = cybrex_system
+		
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				is_nomadic = no
+				capital_scope.solar_system = { 
+					# Cannot spawn in clusters outside the galaxy
+					NOR = {
+						has_star_flag = lcluster
+						has_star_flag = chosen_system
+					}
+					
+					# Cannot spawn in systems isolated from the galaxy
+					count_neighbor_system = {
+						count >= 1
+						limit = { exists = this }
+					}
+				}
+			}
+			
+			capital_scope.solar_system = { 
+				save_event_target_as = precursor_spawn_system
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			precursor_capital_spawn_system_effect = { PRECURSOR_FLAG = precursor_5 }
+		}
+		
+		if = {
+			limit = { exists = event_target:precursor_spawn_system }
+			event_target:precursor_spawn_system = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 30
+					max_jumps = 0
+					initializer = "cybrex_system"
+				}
+				if = {
+					limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+					add_hyperlane = {
+						from = this
+						to = last_created_system
+					}
+				}
+				#else = {
+				#	add_extra_hyperlane_to_spawned_system_effect = yes
+				#}
+			}
+			country_event = { id = precursor.2100 days = 2 }
+		}
+		else = {
+			# No usable system found (e.g. nomad arkship is mid-FTL with no waystations). Retry later.
+			country_event = { id = precursor.2098 days = 30 }
+		}
+	}
+}

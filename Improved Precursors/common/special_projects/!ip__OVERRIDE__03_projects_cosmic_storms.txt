@@ -1,0 +1,75 @@
+# descramble coordinates found in arcsite The Ancient Shelter
+special_project = {
+    key = "INETIAN_PROJECTS_01"
+    event_chain = cs_inetian_chain
+    icon = "gfx/interface/icons/situation_log/situation_log_radar.dds"
+    picture = GFX_evt_poor_stormshelter
+    sound = yes
+    cost = 500
+    days_to_research = 0
+    timelimit = -1
+    location = no
+
+	event_scope = planet_event
+
+	on_success = {
+		# Tries to spawn final precursor system off country capital
+		if = {
+			limit = {
+				owner? = {
+					is_nomadic = no
+					capital_scope.solar_system = {
+						# Cannot spawn in clusters outside the galaxy
+						NOR = {
+							has_star_flag = lcluster
+							has_star_flag = chosen_system
+						}
+						
+						# Cannot spawn in systems isolated from the galaxy
+						count_neighbor_system = {
+							count >= 1
+							limit = { exists = this }
+						}
+					}
+				}
+			}
+			
+			owner.capital_scope.solar_system = {
+				from = {
+					spawn_system = {
+						min_distance = 10
+						max_distance = 15
+						max_jumps = 0
+						initializer = "weathermanipulators_home_system"
+						hyperlane = yes
+						is_discovered = yes
+					}
+				}
+			}
+		}
+		
+		# Spawns it as it normally would if capital system is invalid to spawn off
+		else = {
+			from = {
+				spawn_system = {
+					min_distance = 10
+					max_distance = 15
+					initializer = "weathermanipulators_home_system"
+					hyperlane = yes
+					is_discovered = yes
+				}
+			}
+		}
+		
+		prev = {
+			owner = {
+				set_visited = last_created_system
+				set_country_flag = wm_digsite_coordinates_found
+				country_event = { id = cstorms.135 }
+			}
+		}
+	}
+
+	on_fail = {
+	}
+}
