@@ -1564,7 +1564,7 @@ trait_robot_biomimetic_assembly = {
 	randomized = no
 
 	modifier = {
-		roboticist_jobs_bonus_workforce_mult = 0.20
+		roboticist_jobs_bonus_workforce_mult = 0.25
 	}
 
 	slave_cost = {
@@ -1615,7 +1615,7 @@ trait_robot_matrix_trading = {
 	randomized = no
 
 	modifier = {
-		trader_jobs_bonus_workforce_mult = 0.2
+		trader_jobs_bonus_workforce_mult = 0.3
 	}
 
 	slave_cost = {
@@ -1666,8 +1666,8 @@ trait_robot_mote_powered_tools = {
 				country_uses_consumer_goods = yes
 			}
 		}
-		foundry_jobs_bonus_workforce_mult = 0.2
-		artisan_jobs_bonus_workforce_mult = 0.2
+		foundry_jobs_bonus_workforce_mult = 0.25
+		artisan_jobs_bonus_workforce_mult = 0.25
 	}
 
 	triggered_pop_group_modifier = {
@@ -1677,7 +1677,7 @@ trait_robot_mote_powered_tools = {
 				country_uses_consumer_goods = no
 			}
 		}
-		foundry_jobs_bonus_workforce_mult = 0.2
+		foundry_jobs_bonus_workforce_mult = 0.25
 	}
 
 	slave_cost = {

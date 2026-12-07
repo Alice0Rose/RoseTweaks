@@ -1,0 +1,116 @@
+namespace = forceofwill
+
+# Fired on war start and after every fleet battle.
+# Re-evaluates the Wartime Modifier from scratch and refreshes its lifespan.
+country_event = {
+	id = forceofwill.300
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_warmongers_empire = yes
+		is_at_war = yes
+	}
+
+	immediate = {
+		# rose_warmongers_highest_relative_power
+		# 3 - Overwhelming
+		# 2 - Superior
+		# 1 - Equivalent
+		# 0 - Weaker
+		set_variable = {
+			which = rose_warmongers_highest_relative_power
+			value = 0
+		}
+
+		# Find the highest relative power of any war opponent and saves it
+		every_relation = {
+			limit = { is_at_war_with = root }
+
+			# Overwhelming adversary
+			if = {
+				limit = {
+					relative_power = {
+						who = root
+						category = fleet
+						value = overwhelming
+					}
+				}
+				root = {
+					set_variable = {
+						which = rose_warmongers_highest_relative_power
+						value = 3
+					}
+				}
+			}
+
+			# Superior adversary
+			if = {
+				limit = {
+					root = {
+						check_variable = { 
+							which = rose_warmongers_highest_relative_power 
+							value < 2 
+						}
+					}
+					relative_power = {
+						who = root
+						category = fleet
+						value = superior
+					}
+				}
+				root = {
+					set_variable = {
+						which = rose_warmongers_highest_relative_power
+						value = 2
+					}
+				}
+			}
+			
+			# Equivalent adversary
+			else_if = {
+				limit = {
+					root = {
+						check_variable = { 
+							which = rose_warmongers_highest_relative_power 
+							value = 0 
+						}
+					}
+					relative_power = {
+						who = root
+						category = fleet
+						value = equivalent
+					}
+				}
+				root = {
+					set_variable = {
+						which = rose_warmongers_highest_relative_power
+						value = 1
+					}
+				}
+			}
+		}
+		
+		# Applies the modifier based on the saved relative power
+		country_event = { id = rose_warmongers_fix_events.1 }
+	}
+}
+
+# Fired after every fleet battle.
+# This = combatant
+# From = opposing combatant
+country_event = {
+	id = forceofwill.301
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_warmongers_empire = yes
+		from = { is_at_war_with = root }
+	}
+
+	immediate = {
+		# Re-evaluates the relative power and reapplies the appropriate modifier 
+		country_event = { id = forceofwill.300 }
+	}
+}

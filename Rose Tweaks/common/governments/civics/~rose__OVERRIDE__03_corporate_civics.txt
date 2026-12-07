@@ -593,3 +593,70 @@ civic_megacity_architects_corporate = {
 		}
 	}
 }
+
+civic_warmongers_corporate = {
+	playable = { has_force_of_will_dlc = yes }
+	ai_playable = { has_force_of_will_dlc = yes }
+	potential = {
+		OR = {
+			authority = { value = auth_corporate }
+			civics = { value = civic_galactic_sovereign_megacorp }
+		}
+		civics = { NOT = { value = civic_warmongers } }
+	}
+
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_fan_militarist
+				value = ethic_fanatic_militarist
+				value = ethic_absolute_militarist
+			}
+		}
+		origin = {
+			NOT = {
+				value = origin_necrophage
+			}
+		}
+		civics = {
+			NOR = {
+				value = civic_worker_coop
+				value = civic_tankbound_corporate
+			}
+		}
+	}
+
+	description = civic_warmongers_corporate_effects
+
+	modifier = {
+		add_attunement_the_eater_of_worlds = @civic_attunement1
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			NOR = {
+				is_at_war = yes
+				any_country = { is_crisis_faction = yes }
+			}
+		}
+		planet_pops_upkeep_mult = 0.15
+		show_if_trigger_false = yes
+		trigger_false_key_override = civic_warmongers_modifier_trigger_tt
+		trigger_true_key_override = civic_warmongers_modifier_trigger_tt
+	}
+
+	alternate_civic_version = civic_warmongers
+	modification = {
+		add = {
+			hidden_trigger = {
+				has_civic = civic_warmongers
+			}
+		}
+		remove = {
+			custom_tooltip = {
+				fail_text = CIVIC_NOT_MODDABLE_UNTIL_INACTIVE
+				has_invalid_civic = civic_warmongers_corporate
+			}
+		}
+	}
+}

@@ -40,11 +40,21 @@
  ### machine_age.yml ###
  #######################
  tr_nanotech_finish_modifier_desc: "§YUnlocks Ship:§! Nanite Interdictor\n§YUnlocks Army:§! Nanite Swarm\n§Y$sm_nanite_harvester_plural$§! yield improvements every §Y5§! years, either increasing the size of $r_nanites$ deposits or yielding a sum of nanites. This effect is limited by the size of the planet that deposits are created upon.\nAll §Y$trait_machine_unit$§! pops and leaders gain §Y$leader_trait_rose_nanotech$§!"
+ trait_robot_suppressed_tt: "Cannot generate §YLeaders§!\n$t$- Cannot be employed in §Y$pop_cat_ruler$§! or §Y$pop_cat_specialist$§! Jobs"
+ trait_robot_ferro_viscosity_augmentation_tt: "Pop Amenities Usage: §G-50%§!\n$t$- $r_living_metal$ Upkeep: §R+0.03§!"
+ trait_robot_biomimetic_assembly_tt: "$r_food$ Upkeep: §R+1§!\n$t$- $r_exotic_gases$ Upkeep: §R+0.02§!"
+ trait_robot_matrix_trading_tt: "$r_energy$ Upkeep: §R+1§!\n$t$- $r_rare_crystals$ Upkeep: §R+0.02§!"
+ trait_robot_mote_powered_tools_tt: "Job Efficiency for Industrial Jobs: §G+25%§!\n$t$- $r_minerals$ Upkeep: §R+1§!\n$t$- $r_volatile_motes$ Upkeep: §R+0.02§!"
  
  ###################
  ### main_2.yml ####
  ###################
  civic_tooltip_environmentalist_effects: "$t$- $AVAILABLE_BUILDINGS$ £building£ ['building:building_ranger_lodge']$TABBED_NEW_LINE$- $ADDITIONAL_BUILDINGS_STRING$ £building£ §Y$building_ranger_lodge$§!\n$t$- $AVAILABLE_HOLDINGS$ £building£ ['building:holding_park_ranger_lodge']$TABBED_NEW_LINE$- Unlocks the §Y$rose_natural_arcologies$§! Decision on all natural worlds §R(requires §Y$ap_arcology_project$§! Ascension Perk)§!"
+ 
+ ###################
+ ### main_3.yml ####
+ ################### 
+ roboticist_jobs_bonus_workforce_mult_tt: "$t$- $BONUS_WORKFORCE_FOR$ ['concept_planet_roboticists']: $VARIABLE|1%=+$"
  
  #####################
  ### paragon_3.yml ###
