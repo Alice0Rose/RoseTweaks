@@ -1,0 +1,6 @@
+# this = country
+on_yearly_pulse_country = {
+	events = {
+		rcs.1 # Gives storm manipulation tech after midgame has passed as a research option
+	}
+}

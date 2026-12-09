@@ -1,0 +1,22 @@
+namespace = rcs
+
+# Triggers on first storm encountered
+country_event = {
+	id = rcs.1
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		is_country_type = default
+		mid_game_years_passed >= 1
+		NOR = {
+			has_technology = tech_storm_manipulation
+			has_tech_option = tech_storm_manipulation
+		}
+	}
+
+	immediate = {		
+		# Since the tech can't be properly overridden, gives storm manipulation as a permanent tech option after midgame has started
+		add_research_option = tech_storm_manipulation 
+	}
+}
