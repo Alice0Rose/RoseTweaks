@@ -1,4 +1,5 @@
 civic_rose_psionic_sovereign_gestalt = {
+	cost = 0
 	modification = no
 	icon = "gfx/interface/icons/governments/civics/civic_psionic_sovereign.dds"
 	potential = {
@@ -8,7 +9,6 @@ civic_rose_psionic_sovereign_gestalt = {
 	}
 	random_weight = { base = 0 }
 	modifier = {
-		country_government_civic_points_add = 1
 		country_unity_produces_mult = 0.10
 		psionic_pop_bonus_workforce_mult = 0.20
 	}

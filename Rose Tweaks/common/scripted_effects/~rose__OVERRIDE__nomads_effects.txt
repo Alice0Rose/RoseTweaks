@@ -431,6 +431,7 @@ clean_up_settlement_subject_country_effect = {
 		target = $OVERLORD$
 		exceptions = {
 			ap_defender_of_the_galaxy
+			ap_force_of_will
 			ap_become_the_crisis
 			ap_cosmogenesis
 			ap_behemoths

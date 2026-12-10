@@ -30,6 +30,7 @@ telepath_drone = {
 
 	inline_script = "jobs/job_enforcer_additional_modifiers"
 	inline_script = "jobs/job_telepath_additional_modifiers"
+	inline_script = "jobs/enforcer_tag_modifiers"
 
 	inline_script = "jobs/automodding_priority_unity"
 

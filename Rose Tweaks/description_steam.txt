@@ -25,7 +25,7 @@ This mod adds a variety of balance changes, bug fixes, and new features. These r
 
 [*]Idyllic Bloom gives your species the Bloomed trait from the start of the game and the Gaiaseeder blooms pops yearly and blooms more pops
 
-[*]Oligarchies and Corporate authorities can select any leader during their election, always including the current ruler
+[*]Oligarchic and Dictatorial elections will always have the current ruler as an option
 
 [*]Leadership Conditioning (Aptitude agenda) removes all negative traits from one of your council members (randomly chosen from the councilors with at least 1 negative trait) when launched
 

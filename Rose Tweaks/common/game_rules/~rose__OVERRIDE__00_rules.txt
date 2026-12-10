@@ -91,6 +91,19 @@ leader_election_weight = {
 		mult = 1.1
 	}
 
+	# Not changing Ruler is extra preferred for oligarchies/dictatorships
+	modifier = {
+		owner? = {
+			OR = {
+				is_oligarchic_authority = yes
+				is_megacorp = yes
+				is_dictatorial_authority = yes
+			}
+		}
+		is_ruler = yes
+		mult = 2
+	}
+
 	# Bonus if Leader was Councilor when election started. Or if no Election, is a Councilor now.
 	modifier = {
 		custom_tooltip = {

@@ -288,7 +288,7 @@ leader_trait_legendary_military_knowledge = { #Origin trait - militarist
 	custom_tooltip_with_modifiers = "leader_trait_legendary_origin_desc"
 
 	councilor_modifier = {
-		command_limit_add = 10
+		command_limit_add = 50
 		country_naval_cap_mult = 0.05
 		ship_starting_experience_add = 75
 	}
@@ -312,7 +312,7 @@ leader_trait_legendary_military_knowledge_2 = { #Origin trait - militarist
 	custom_tooltip_with_modifiers = "leader_trait_legendary_origin_desc"
 
 	councilor_modifier = {
-		command_limit_add = 15
+		command_limit_add = 75
 		country_naval_cap_mult = 0.1
 		ship_starting_experience_add = 150
 	}
@@ -335,7 +335,7 @@ leader_trait_legendary_military_knowledge_3 = { #Origin trait - militarist
 	custom_tooltip_with_modifiers = "leader_trait_legendary_origin_desc"
 
 	councilor_modifier = {
-		command_limit_add = 20
+		command_limit_add = 100
 		country_naval_cap_mult = 0.15
 		ship_starting_experience_add = 300
 	}

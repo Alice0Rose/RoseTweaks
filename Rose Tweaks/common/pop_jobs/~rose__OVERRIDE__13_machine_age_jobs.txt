@@ -39,6 +39,8 @@ neural_chip = {
 		}
 	}
 
+	inline_script = "jobs/research_tag_modifiers"
+
 	weight = {
 		weight = 90000
 	}

@@ -194,6 +194,10 @@ civic_worker_coop = {
 				has_ai_personality = fanatic_purifiers
 			}
 		}
+		modifier = {
+			factor = @tenet_expanding_the_dialectic_ai_civic_factor
+			has_active_tenet = tenet_expanding_the_dialectic
+		}
 	}
 	possible = {
 		ethics = {
@@ -228,6 +232,7 @@ civic_worker_coop = {
 		empire_size_pops_mult = -0.05
 	}
 	description = "civic_tooltip_worker_coop_effects"
+	alternate_civic_version = civic_shared_burden
 }
 
 civic_corporate_dark_consortium = {
@@ -482,9 +487,9 @@ civic_tankbound_corporate = {
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
 		OR = {
-            authority = { value = auth_corporate }
-            civics = { value = civic_galactic_sovereign_megacorp }
-        }
+			authority = { value = auth_corporate }
+			civics = { value = civic_galactic_sovereign_megacorp }
+		}
 		civics = { NOT = { value = civic_tankbound } }
 	}
 	possible = {
@@ -545,55 +550,6 @@ civic_tankbound_corporate = {
 	random_weight = { base = @civic_default_random_weight }
 }
 
-civic_megacity_architects_corporate = {
-	playable = { has_force_of_will_dlc = yes }
-	ai_playable = { has_force_of_will_dlc = yes }
-
-	potential = {
-		OR = {
-			authority = { value = auth_corporate }
-			civics = { value = civic_galactic_sovereign_megacorp }
-		}
-		civics = { NOT = { value = civic_megacity_architects } }
-	}
-
-	possible = {
-		is_nomadic = no
-		ethics = {
-			OR = {
-				text = civic_tooltip_fan_materialist
-				value = ethic_fanatic_materialist
-				value = ethic_absolute_materialist
-			}
-		}
-		civics = { NOT = { value = civic_agrarian_idyll } }
-	}
-
-	description = civic_megacity_architects_corporate_effects
-
-	modifier = {
-		planetary_ascension_cost_mult = 0.25
-		add_attunement_the_instrument_of_desire = @civic_attunement1
-		civic_megacity_architects_ideological_reach_mult = 0.25
-		pc_city_max_districts_add = @urban_frame_max_city_districts_add
-	}
-
-	alternate_civic_version = civic_megacity_architects
-	modification = {
-		add = {
-			hidden_trigger = {
-				has_civic = civic_megacity_architects
-			}
-		}
-		remove = {
-			custom_tooltip = {
-				fail_text = CIVIC_NOT_MODDABLE_UNTIL_INACTIVE
-				has_invalid_civic = civic_megacity_architects_corporate
-			}
-		}
-	}
-}
-
 civic_warmongers_corporate = {
 	playable = { has_force_of_will_dlc = yes }
 	ai_playable = { has_force_of_will_dlc = yes }
@@ -639,7 +595,7 @@ civic_warmongers_corporate = {
 				any_country = { is_crisis_faction = yes }
 			}
 		}
-		planet_pops_upkeep_mult = 0.15
+		planet_pops_upkeep_mult = @warmongers_pop_upkeep_penalty
 		show_if_trigger_false = yes
 		trigger_false_key_override = civic_warmongers_modifier_trigger_tt
 		trigger_true_key_override = civic_warmongers_modifier_trigger_tt
@@ -656,6 +612,55 @@ civic_warmongers_corporate = {
 			custom_tooltip = {
 				fail_text = CIVIC_NOT_MODDABLE_UNTIL_INACTIVE
 				has_invalid_civic = civic_warmongers_corporate
+			}
+		}
+	}
+}
+
+civic_megacity_architects_corporate = {
+	playable = { has_force_of_will_dlc = yes }
+	ai_playable = { has_force_of_will_dlc = yes }
+
+	potential = {
+		OR = {
+			authority = { value = auth_corporate }
+			civics = { value = civic_galactic_sovereign_megacorp }
+		}
+		civics = { NOT = { value = civic_megacity_architects } }
+	}
+
+	possible = {
+		is_nomadic = no
+		ethics = {
+			OR = {
+				text = civic_tooltip_fan_materialist
+				value = ethic_fanatic_materialist
+				value = ethic_absolute_materialist
+			}
+		}
+		civics = { NOT = { value = civic_agrarian_idyll } }
+	}
+
+	description = civic_megacity_architects_corporate_effects
+
+	modifier = {
+		planetary_ascension_cost_mult = 0.25
+		add_attunement_the_instrument_of_desire = @civic_attunement1
+		civic_megacity_architects_ideological_reach_mult = 0.25
+		pc_city_max_districts_add = @urban_frame_max_city_districts_add
+	}
+
+	alternate_civic_version = civic_megacity_architects
+	modification = {
+		add = {
+			hidden_trigger = {
+				has_civic = civic_megacity_architects
+			}
+		}
+		remove = {
+			custom_tooltip = {
+				fail_text = CIVIC_NOT_MODDABLE_UNTIL_INACTIVE
+				has_invalid_civic = civic_megacity_architects_corporate
 			}
 		}
 	}

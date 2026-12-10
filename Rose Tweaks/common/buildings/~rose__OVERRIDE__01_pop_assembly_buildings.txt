@@ -2,6 +2,7 @@ building_clone_vats = {
 	base_buildtime = @b1_time
 
 	category = pop_assembly
+	additional_ai_weight = @[ pop_assembly_ai_weight * 1.5 ]
 
 	upgrades = {
 		building_rose_clone_vats_1

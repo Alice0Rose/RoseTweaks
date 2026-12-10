@@ -75,7 +75,7 @@
 
 ## Elections:
 - Civic ruler class preferences no longer affect elections
-- Oligarchies and Corporate authorities can select any leader during their election, always including the current ruler
+- Oligarchic and Dictatorial elections will always have the current ruler as an option
 
 ## Civics:
 - Technocracy gives +0.5 Unity per researcher
