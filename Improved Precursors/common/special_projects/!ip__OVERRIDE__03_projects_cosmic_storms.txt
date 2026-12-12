@@ -35,15 +35,13 @@ special_project = {
 			}
 			
 			owner.capital_scope.solar_system = {
-				from = {
-					spawn_system = {
-						min_distance = 10
-						max_distance = 15
-						max_jumps = 0
-						initializer = "weathermanipulators_home_system"
-						hyperlane = yes
-						is_discovered = yes
-					}
+				spawn_system = {
+					min_distance = 10
+					max_distance = 15
+					max_jumps = 0
+					initializer = "weathermanipulators_home_system"
+					hyperlane = yes
+					is_discovered = yes
 				}
 			}
 		}
