@@ -1,13 +1,8 @@
 namespace = rose_warmongers_fix_events
 
-# Applies/refreshes modifier based on rose_warmongers_highest_relative_power
-# If there is already a modifier active, it will be refreshed if it matches 
-#   the relative power. If the modifier is lower than the relative power,
-#   the current modifier will be removed and replaced with the stronger one. If
-#   the modifier is higher than the relative power, this event will be queued for 
-#   when the existing modifier runs out.
-# If the is no modifier active, one will be added base on the relative power.
-# 
+# Applies/extends modifier based on rose_warmongers_highest_relative_power
+# If there is already a modifier active, it will be extended by the appropriate amount of time based on relative power 
+# If the is no modifier active, applies one based on the relative power
 # Triggered by forceofwill.300 after rose_warmongers_highest_relative_power is updated
 country_event = {
 	id = rose_warmongers_fix_events.1
@@ -21,171 +16,72 @@ country_event = {
 	}
 	
 	immediate = {
-		# If a modifier is already active, either refreshes it, replaces it with a higher tier modifier, or waits until it expires to replace it with a lower tier modifier
+		# If already has the modifier, gets the duration of the current modifier and removes it
 		if = {
 			limit = {
-				OR = {
-					has_modifier = warmongers_at_war_1
-					has_modifier = warmongers_at_war_2
-					has_modifier = warmongers_at_war_3
-				}
+				has_modifier = rose_warmongers_war_momentum
 			}
 			
-			# Has Overwhelming modifier and Overwhelming (3) relative power
-			# Or has a weaker than overwhelming modifier
-			if = {
-				limit = { 
-					OR = {
-						has_modifier = warmongers_at_war_3
-						has_modifier = warmongers_at_war_2
-						has_modifier = warmongers_at_war_1
-					}
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 3 
-					}
-				}
-				remove_modifier = warmongers_at_war_3
-				remove_modifier = warmongers_at_war_2
-				remove_modifier = warmongers_at_war_1
-				add_modifier = { 
-					modifier = warmongers_at_war_3 
-					days = @warmongers_at_war_modifier_duration 
-				}
+			# Gets duration of the current modifier
+			export_modifier_duration_to_variable = { 
+				modifier = rose_warmongers_war_momentum 
+				variable = rose_warmongers_modifier_duration
 			}
-			
-			# Has Superior modifier and Superior (2) relative power
-			# Or has a weaker than superior modifier
-			else_if = {
-				limit = { 
-					OR = {
-						has_modifier = warmongers_at_war_2
-						has_modifier = warmongers_at_war_1
-					}
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 2 
-					}
-				}
-				remove_modifier = warmongers_at_war_2
-				remove_modifier = warmongers_at_war_1
-				add_modifier = { 
-					modifier = warmongers_at_war_2 
-					days = @warmongers_at_war_modifier_duration 
-				}
-			}
-			
-			# Has Equivalent modifier and Equivalent (1) relative power
-			else_if = {
-				limit = { 
-					has_modifier = warmongers_at_war_1
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 1 
-					}
-				}
-				remove_modifier = warmongers_at_war_1
-				add_modifier = { 
-					modifier = warmongers_at_war_1 
-					days = @warmongers_at_war_modifier_duration 
-				}
-			}
-			
-			# Has a modifier but should have a stronger relative power
-			else = {
-				if = {
-					limit = {
-						has_modifier = warmongers_at_war_1
-					}
-					export_modifier_duration_to_variable = { 
-						modifier = warmongers_at_war_1 
-						variable = rose_warmongers_modifier_days_left
-					}
-				}
-				else_if = {
-					limit = {
-						has_modifier = warmongers_at_war_2
-					}
-					export_modifier_duration_to_variable = { 
-						modifier = warmongers_at_war_2 
-						variable = rose_warmongers_modifier_days_left
-					}
-				}
-				else_if = {
-					limit = {
-						has_modifier = warmongers_at_war_3
-					}
-					export_modifier_duration_to_variable = { 
-						modifier = warmongers_at_war_3 
-						variable = rose_warmongers_modifier_days_left
-					}
-				}
-				#change_variable = {
-				#	which = rose_warmongers_modifier_days_left
-				#	value = 1
-				#}
-				
-				# Repeats this event after the current modifier has expired
-				# which causes this event to apply the correct lower tier modifier
-				country_event = { 
-					id = rose_warmongers_fix_events.1
-					days = rose_warmongers_modifier_days_left 
-				}
-				clear_variable = rose_warmongers_modifier_days_left
+			remove_modifier = rose_warmongers_war_momentum
+		}
+		
+		# If doesn't have the modifier, just sets a placeholder duration of 0
+		else = {
+			set_variable = {
+				which = rose_warmongers_modifier_duration
+				value = 0
 			}
 		}
 		
-		# If a modifier is not active, adds one matching the relative power variable
-		else_if = {
-			limit = {
-				NOR = {
-					has_modifier = warmongers_at_war_1
-					has_modifier = warmongers_at_war_2
-					has_modifier = warmongers_at_war_3
+		# Extends the duration of the modifier based on relative power
+		# Has Overwhelming relative power
+		if = {
+			limit = { 
+				check_variable = { 
+					which = rose_warmongers_highest_relative_power 
+					value = 3 
 				}
 			}
+			
+			change_variable = { 
+				which = rose_warmongers_modifier_duration
+				value = 1800
+			}
+		}
 		
-			# Overwhelming modifier
-			if = {
-				limit = { 
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 3 
-					} 
-				}
-				add_modifier = { 
-					modifier = warmongers_at_war_3 
-					days = @warmongers_at_war_modifier_duration 
+		# Has Superior relative power
+		else_if = {
+			limit = { 
+				check_variable = { 
+					which = rose_warmongers_highest_relative_power 
+					value = 2
 				}
 			}
 			
-			# Superior modifier
-			else_if = {
-				limit = { 
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 2 
-					} 
-				}
-				add_modifier = { 
-					modifier = warmongers_at_war_2 
-					days = @warmongers_at_war_modifier_duration 
-				}
+			change_variable = { 
+				which = rose_warmongers_modifier_duration
+				value = 1080
 			}
-			
-			# Equivalent modifier
-			else_if = {
-				limit = { 
-					check_variable = { 
-						which = rose_warmongers_highest_relative_power 
-						value = 1 
-					} 
-				}
-				add_modifier = { 
-					modifier = warmongers_at_war_1 
-					days = @warmongers_at_war_modifier_duration 
-				}
+		}
+		
+		# Has Equivalent or lower relative power
+		else = {
+			change_variable = { 
+				which = rose_warmongers_modifier_duration
+				value = 360
 			}
+		}
+		
+		# Applies/reapplies modifier
+		add_modifier = { 
+			modifier = rose_warmongers_war_momentum 
+			days = 1
+			time_multiplier = rose_warmongers_modifier_duration
 		}
 	}
 }

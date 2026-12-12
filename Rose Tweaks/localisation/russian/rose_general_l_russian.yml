@@ -245,5 +245,11 @@ l_russian:
  rose_mosaic_ethic_focus.1.a: "Deploy the plan, our people need guidance"
  rose_mosaic_ethic_focus.1.a.desc: "Our population will lose their innate attraction to all ethics, making them more receptive towards our governing ethics."
  rose_mosaic_ethic_focus.1.b: "Scrap the plan, diversity is our strength"
- 
  rose_mosaic_ethic_focus: "Focused Mosaic Population"
+ 
+ # Warmongers Fix
+ rose_warmongers_war_momentum: "War Momentum"
+ rose_warmongers_war_momentum_desc: "The drums of war spur on our population and lead us to our destiny."
+ 
+ concept_war_momentum: "$rose_warmongers_war_momentum$"
+ concept_war_momentum_desc: "['modifier:rose_warmongers_war_momentum'] gained at the start of war with a duration based on the Relative Fleet Power of the opponent. After every Fleet Battle the duration is increased, or the modifier is reapplied if it expired.\n\n- 1 year against $RELATIVE_POWER_3$ Fleet Power\n- 3 years against $RELATIVE_POWER_4$ Fleet Power\n- 5 years against $RELATIVE_POWER_5$ Fleet Power"

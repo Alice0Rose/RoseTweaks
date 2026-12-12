@@ -1,0 +1,3 @@
+concept_war_momentum = {
+	icon = "gfx/interface/icons/trade_icons/trade_cat_join_war.dds"
+}

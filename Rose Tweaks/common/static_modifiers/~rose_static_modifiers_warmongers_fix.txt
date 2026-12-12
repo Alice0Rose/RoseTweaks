@@ -1,0 +1,6 @@
+rose_warmongers_war_momentum = {
+	pop_bonus_workforce_mult = 0.10
+	founder_species_growth_mult = 0.20
+	starbase_shipyard_build_speed_mult = 0.20
+	ideological_reach_mult = 0.20
+}

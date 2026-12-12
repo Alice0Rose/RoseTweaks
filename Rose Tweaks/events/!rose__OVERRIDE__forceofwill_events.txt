@@ -1,7 +1,7 @@
 namespace = forceofwill
 
 # Fired on war start and after every fleet battle.
-# Re-evaluates the Wartime Modifier from scratch and refreshes its lifespan.
+# Re-evaluates the War Momentum modifier from scratch and gives/extends it.
 country_event = {
 	id = forceofwill.300
 	hide_window = yes
@@ -91,7 +91,7 @@ country_event = {
 			}
 		}
 		
-		# Applies the modifier based on the saved relative power
+		# Gives/extends the modifier based on the saved relative power
 		country_event = { id = rose_warmongers_fix_events.1 }
 	}
 }
@@ -107,10 +107,16 @@ country_event = {
 	trigger = {
 		is_warmongers_empire = yes
 		from = { is_at_war_with = root }
+		NOT = { has_country_flag = rose_warmongers_duplicate_prevention }
 	}
 
 	immediate = {
-		# Re-evaluates the relative power and reapplies the appropriate modifier 
+		# Sets a timed flag to prevent gaining way too much time from a bunch of fleet battles happening all at once
+		set_timed_country_flag = {
+			flag = rose_warmongers_duplicate_prevention
+			days = 90
+		}
+		# Re-evaluates the relative power and gives/extends the modifier 
 		country_event = { id = forceofwill.300 }
 	}
 }
